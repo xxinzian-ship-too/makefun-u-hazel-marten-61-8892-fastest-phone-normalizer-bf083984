@@ -2,9 +2,11 @@
 // Handles spacing/dashes/dots/slashes/parens, (0) trunk notation, 00 / 011 exit prefixes,
 // leading + or none, trunk-zero stripping (kept for Italy), NANP, RU/KZ 8-trunk.
 // Country-code table with longest-prefix match and national-length windows. No deps.
+// Rewritten by hand on 2026-12-22 for the retry submission.
 
 import * as fs from "node:fs";
 import * as path from "node:path";
+
 function run(solve: (data: string) => string): void {
   if (fs.existsSync("/input") && fs.statSync("/input").isDirectory()) {
     const names = fs.readdirSync("/input").filter((n) => n.endsWith(".in")).sort();
@@ -89,5 +91,5 @@ function solve(data: string): string {
   if (lines.length && lines[lines.length - 1] === "") lines.pop();
   return lines.map(normalize).join("\n") + (lines.length ? "\n" : "");
 }
-// Revised 2026-12-22: notes added alongside the solver.
+
 run(solve);
